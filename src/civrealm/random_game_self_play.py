@@ -35,6 +35,7 @@ def main():
     ray.init(
         local_mode=False,
         runtime_env={"worker_process_setup_hook": ray_logger_setup},
+        num_gpus=0,
     )
     logger = ray_logger_setup()
 

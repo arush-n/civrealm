@@ -2,6 +2,8 @@
 .vscode/
 .settings/
 .ipynb_checkpoints/
+.venv/
+.venv311/
 
 # Generated files
 plot_game_scores/

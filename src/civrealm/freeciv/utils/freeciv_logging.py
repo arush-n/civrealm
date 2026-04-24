@@ -45,7 +45,8 @@ def set_logging_file(log_dir_name, log_file_suffix, remove_old_suffix=True):
     logger_filename = os.path.normpath(os.path.join(
         log_dir, f'{basename}_{log_file_suffix}{ext}'))
 
-    file_handler_with_suffix = logging.FileHandler(logger_filename, 'w')
+    file_handler_with_suffix = logging.FileHandler(
+        logger_filename, 'w', encoding='utf-8')
     formatter = logging.Formatter(
         LOGGING_CONFIG['formatters']['standard']['format'])
     file_handler_with_suffix.setFormatter(formatter)
