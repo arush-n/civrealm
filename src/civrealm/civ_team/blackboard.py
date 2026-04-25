@@ -52,6 +52,10 @@ class TeamBlackboard:
     last_strategist_turn: int = -10_000
     recent_events: List[str] = field(default_factory=list)
     metrics: Dict[str, float] = field(default_factory=dict)
+    # Free-form structured channels written by minigame LLM advisors and
+    # consumed by minigame tensor policy heads. Keyed by minigame id; values
+    # are minigame-specific dicts (e.g. {"target_priority": [12, 7, 3]}).
+    channels: Dict[str, Dict] = field(default_factory=dict)
 
     def log_event(self, text: str, max_items: int = 64) -> None:
         self.recent_events.append(text)

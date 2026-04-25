@@ -1,16 +1,8 @@
-"""Custom minigames: write new training scenarios we design ourselves.
+"""Custom minigames: scoped training scenarios for individual roles.
 
-CivRealm ships scripted savegame-based minitasks (battle_*, development_*).
-Anything that isn't covered there — diplomacy drills, economy shock scenarios,
-coalition warfare, specific coordination puzzles — we implement here by:
-
-  1. Defining a MinigameSpec (how to initialize, custom reward, done predicate).
-  2. Registering it in MINIGAME_REGISTRY.
-  3. Using it in CurriculumStage.custom.
-
-A custom minigame wraps FreecivBaseEnv so Freeciv handles the simulation, and
-overlays our own reward and done logic. For a pure toy env (no Freeciv), just
-subclass gym.Env directly and register the factory.
+Each spec wraps `civrealm/FreecivMinitask-v0` (or fullgame) with a reset
+pattern + reward shaping + done predicate. Reward shaping pulls signals from
+`info["minitask"]`, `info["llm_info"]`, and `info["scores"]` when present.
 """
 from __future__ import annotations
 
@@ -27,14 +19,6 @@ InitFn = Callable[["CustomMinigameEnv"], None]
 
 @dataclass
 class MinigameSpec:
-    """Specification for a custom training minigame.
-
-    env_factory: callable returning a gymnasium.Env. Receives the spec as arg.
-    reward_fn:   (obs, base_reward, info) -> shaped reward. Optional.
-    done_fn:     (obs, info, step_count) -> True to terminate. Optional.
-    init_fn:     runs once after env is built (e.g. issue server cmds). Optional.
-    tags:        freeform, e.g. {"role": "diplomat", "difficulty": "easy"}.
-    """
     id: str
     description: str
     env_factory: Callable[["MinigameSpec"], gymnasium.Env]
@@ -46,25 +30,31 @@ class MinigameSpec:
 
 
 class CustomMinigameEnv:
-    """Runs a MinigameSpec. Not a gym.Env itself; same interface as RoleMinitaskEnv."""
+    """Runs a MinigameSpec. Same step/reset interface as RoleMinitaskEnv."""
 
     def __init__(self, spec: MinigameSpec):
         self.spec = spec
         self._env: Optional[gymnasium.Env] = None
         self._steps = 0
+        self._cum_base_reward = 0.0
 
     def reset(self, **kwargs):
         self._env = self.spec.env_factory(self.spec)
         if self.spec.init_fn is not None:
             self.spec.init_fn(self)
         self._steps = 0
+        self._cum_base_reward = 0.0
         return self._env.reset(**kwargs)
 
     def step(self, action):
         self._steps += 1
-        obs, reward, terminated, truncated, info = self._env.step(action)
+        obs, base_reward, terminated, truncated, info = self._env.step(action)
+        self._cum_base_reward += float(base_reward)
+        info.setdefault("minigame", {})["cum_base_reward"] = self._cum_base_reward
+        info["minigame"]["step"] = self._steps
+        reward = float(base_reward)
         if self.spec.reward_fn is not None:
-            reward = self.spec.reward_fn(obs, float(reward), info)
+            reward = float(self.spec.reward_fn(obs, reward, info))
         if self.spec.done_fn is not None and self.spec.done_fn(obs, info, self._steps):
             terminated = True
         if self._steps >= self.spec.max_steps:
@@ -87,12 +77,16 @@ def register_minigame(spec: MinigameSpec) -> MinigameSpec:
     return spec
 
 
-# --- Example custom minigames ------------------------------------------------
-# These are *specs* for minigames we intend to build. The env_factories are
-# intentionally thin wrappers over FreecivMinitaskEnv + reward shaping; extend
-# them with custom scripted savegames as you design them.
+def list_minigames(role: Optional[str] = None) -> List[str]:
+    if role is None:
+        return list(MINIGAME_REGISTRY)
+    return [k for k, s in MINIGAME_REGISTRY.items() if s.tags.get("role") == role]
+
+
+# --- Helpers ----------------------------------------------------------------
 
 def _fc_factory(task_type: str, level: str = "easy") -> Callable[[MinigameSpec], gymnasium.Env]:
+    """Build a FreecivMinitask env with a specific task_type/level pinned."""
     import civrealm  # noqa: F401
     from civrealm.envs.freeciv_wrapper import LLMWrapper
 
@@ -104,6 +98,17 @@ def _fc_factory(task_type: str, level: str = "easy") -> Callable[[MinigameSpec],
     return make
 
 
+def _fullgame_factory() -> Callable[[MinigameSpec], gymnasium.Env]:
+    import civrealm  # noqa: F401
+    from civrealm.envs.freeciv_wrapper import LLMWrapper
+
+    def make(_spec):
+        env = gymnasium.make("civrealm/FreecivBase-v0")
+        env = LLMWrapper(env)
+        return env
+    return make
+
+
 def _wrap_reset(orig_reset, task_type, level):
     def reset(**kwargs):
         kwargs.setdefault("minitask_pattern", {"type": task_type, "level": level})
@@ -111,40 +116,146 @@ def _wrap_reset(orig_reset, task_type, level):
     return reset
 
 
+def _llm(info: Dict[str, Any]) -> Dict[str, Any]:
+    return (info or {}).get("llm_info") or {}
+
+
+def _count(info: Dict[str, Any], field_name: str) -> int:
+    section = _llm(info).get(field_name, {}) or {}
+    if not isinstance(section, dict):
+        return 0
+    old_key = f"{field_name}_dict"
+    if isinstance(section.get(old_key), dict):
+        return len(section[old_key])
+    return sum(1 for v in section.values() if isinstance(v, dict))
+
+
+def _city_pop_total(info: Dict[str, Any]) -> int:
+    cities = _llm(info).get("city", {}) or {}
+    bag = cities.get("city_dict", cities)
+    total = 0
+    for rec in (bag or {}).values():
+        if isinstance(rec, dict):
+            total += int(rec.get("size") or rec.get("population") or 0)
+    return total
+
+
+def _has_tech(info: Dict[str, Any], name: str) -> bool:
+    techs = _llm(info).get("tech", {}) or {}
+    known = techs.get("researched") or techs.get("known") or []
+    if isinstance(known, dict):
+        known = list(known.keys())
+    return name.lower() in [str(t).lower() for t in known]
+
+
+# --- Minigame definitions ---------------------------------------------------
+
+# 1. Military: hold against multi-civ assault.
 register_minigame(MinigameSpec(
-    id="speed_settle_v1",
-    description="Governor/Engineer: found 3 cities as fast as possible. "
-                "Reward shaped by cities_founded per turn.",
-    env_factory=_fc_factory("development_build_city", "easy"),
-    reward_fn=lambda obs, base_r, info:
-        base_r + 0.1 * ((info.get("minitask") or {}).get("cities_built", 0)),
-    done_fn=lambda obs, info, s:
-        (info.get("minitask") or {}).get("cities_built", 0) >= 3,
-    tags={"role": "engineer", "difficulty": "easy"},
-    max_steps=800,
+    id="coalition_defense_v1",
+    description="Military: survive a coalition attack on your capital. "
+                "Reward: +1 per turn alive, +5 per enemy unit killed, -10 per city lost.",
+    env_factory=_fc_factory("battle_defend_city", "hard"),
+    reward_fn=lambda obs, base_r, info: (
+        base_r
+        + 0.05  # per-step survival bonus
+        + 0.5 * float((info.get("minitask") or {}).get("enemy_units_killed_delta", 0))
+        - 2.0 * float((info.get("minitask") or {}).get("cities_lost_delta", 0))
+    ),
+    done_fn=lambda obs, info, s: (
+        _count(info, "city") == 0  # all cities lost
+        or s >= 40 * 12             # ~40 turns at avg 12 actions/turn
+    ),
+    tags={"role": "military", "difficulty": "hard"},
+    max_steps=1500,
 ))
 
 
+# 2. Governor: maximize total city population in 30 turns.
 register_minigame(MinigameSpec(
-    id="defensive_hold_v1",
-    description="Military: hold a city under attack for N turns.",
-    env_factory=_fc_factory("battle_defend_city", "easy"),
-    tags={"role": "military", "difficulty": "easy"},
-    max_steps=600,
+    id="economy_boom_v1",
+    description="Governor: grow total population as much as possible in 30 turns. "
+                "Reward: delta(total_population) per step + small build bonus.",
+    env_factory=_fc_factory("development_build_city", "normal"),
+    reward_fn=lambda obs, base_r, info: (
+        base_r + 0.2 * float((info.get("minitask") or {}).get("population_delta", 0))
+    ),
+    done_fn=lambda obs, info, s: int(info.get("turn", 0)) >= 30,
+    tags={"role": "governor", "difficulty": "normal"},
+    max_steps=900,
 ))
 
 
+# 3. Diplomat: complete a tech-trade with a rival civ.
 register_minigame(MinigameSpec(
-    id="tech_dash_v1",
-    description="Science+Governor: research Pottery, Bronze Working, Currency before turn 40.",
+    id="diplomacy_trade_v1",
+    description="Diplomat: open contact, propose treaty, exchange one tech. "
+                "Reward: +1 contact made, +5 treaty signed, +10 tech received.",
+    env_factory=_fc_factory("diplomacy_trade_tech", "easy"),
+    reward_fn=lambda obs, base_r, info: (
+        base_r
+        + 1.0 * float((info.get("minitask") or {}).get("contacts_made_delta", 0))
+        + 5.0 * float((info.get("minitask") or {}).get("treaties_signed_delta", 0))
+        + 10.0 * float((info.get("minitask") or {}).get("techs_traded_delta", 0))
+    ),
+    done_fn=lambda obs, info, s: (
+        float((info.get("minitask") or {}).get("techs_traded", 0)) >= 1
+        or int(info.get("turn", 0)) >= 25
+    ),
+    tags={"role": "diplomat", "difficulty": "easy"},
+    max_steps=1000,
+))
+
+
+# 4. Engineer/Naval: settle on a different landmass.
+register_minigame(MinigameSpec(
+    id="naval_expansion_v1",
+    description="Engineer+naval: build a boat, transport a settler, found a city "
+                "on a tile not connected by land to your start.",
+    env_factory=_fc_factory("development_transport", "normal"),
+    reward_fn=lambda obs, base_r, info: (
+        base_r
+        + 0.5 * float((info.get("minitask") or {}).get("transports_built_delta", 0))
+        + 2.0 * float((info.get("minitask") or {}).get("offshore_cities_delta", 0))
+    ),
+    done_fn=lambda obs, info, s: (
+        float((info.get("minitask") or {}).get("offshore_cities", 0)) >= 1
+        or int(info.get("turn", 0)) >= 50
+    ),
+    tags={"role": "engineer", "difficulty": "normal"},
+    max_steps=1400,
+))
+
+
+# 5. Science: tech race -- reach Currency before turn 50.
+register_minigame(MinigameSpec(
+    id="tech_race_v1",
+    description="Science: research Pottery -> Bronze Working -> Currency before turn 50. "
+                "Reward: +1 per prerequisite tech, +10 for Currency.",
+    env_factory=_fc_factory("development_build_city", "normal"),
+    reward_fn=lambda obs, base_r, info: (
+        base_r
+        + (1.0 if _has_tech(info, "pottery") else 0.0)
+        + (1.0 if _has_tech(info, "bronze working") else 0.0)
+        + (10.0 if _has_tech(info, "currency") else 0.0)
+    ),
+    done_fn=lambda obs, info, s: (
+        _has_tech(info, "currency") or int(info.get("turn", 0)) >= 50
+    ),
+    tags={"role": "science", "difficulty": "normal"},
+    max_steps=1200,
+))
+
+
+# 6. Strategist (full-team): 50-turn objectives, full game.
+register_minigame(MinigameSpec(
+    id="full_team_50t_v1",
+    description="Full team: 50-turn fullgame. Reward shaped by score delta + city count.",
     env_factory=_fc_factory("fullgame_50_turn_objectives", "easy"),
-    reward_fn=lambda obs, base_r, info: base_r,  # shape later
-    tags={"role": "science", "difficulty": "medium"},
-    max_steps=1600,
+    reward_fn=lambda obs, base_r, info: (
+        base_r + 0.05 * _count(info, "city") + 0.02 * _count(info, "unit")
+    ),
+    done_fn=lambda obs, info, s: int(info.get("turn", 0)) >= 50,
+    tags={"role": "team", "difficulty": "normal"},
+    max_steps=4096,
 ))
-
-
-# Note: diplomacy and economy-shock scenarios require custom savegames. Wire
-# them the same way once those saves exist; drop the .sav into Freeciv's saves
-# dir and reference them via a new MinitaskType (or do a scripted setup via
-# civ_controller.set_parameter commands).

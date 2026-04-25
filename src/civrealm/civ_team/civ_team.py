@@ -64,6 +64,14 @@ class CivTeam(BaseAgent):
         choice = self.arbiter.pick(proposals, self.blackboard)
         if choice is None:
             return None
+        # Candidate logging for learned arbiters that support it.
+        log_fn = getattr(self.arbiter, "log_step", None)
+        if callable(log_fn):
+            try:
+                chosen_idx = proposals.index(choice)
+                log_fn(proposals, chosen_idx, self.blackboard, info, observation)
+            except Exception as exc:
+                self.blackboard.log_event(f"arbiter log_step failed: {exc!r}")
         self.blackboard.bump(f"role_action.{choice.role_name}")
         self.blackboard.log_event(
             f"T{self.blackboard.turn} {choice.role_name} -> "

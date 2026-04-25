@@ -22,30 +22,121 @@ from civrealm.civ_team.nn.action_embedder import (
 )
 
 
-GOAL_FEATURE_DIM = 8
+GOAL_FEATURE_DIM = 16
 
 
 def encode_goal(goal: Optional[GoalVector]) -> torch.Tensor:
     g = goal or GoalVector()
+    notes = (g.notes or "").lower()
     v = [
         g.expansion_weight, g.military_weight, g.tech_weight, g.diplomacy_weight,
         float(g.primary_rival_player_id is not None),
-        float(bool(g.tech_focus)), float(bool(g.build_focus)),
-        float(bool(g.notes)),
+        float(g.primary_rival_player_id or 0) / 32.0,
+        min(len(g.tech_focus), 8) / 8.0,
+        min(len(g.build_focus), 8) / 8.0,
+        min(len(g.stance), 8) / 8.0,
+        float(any(s == "war" for s in g.stance.values())),
+        float(any(s in ("peace", "alliance") for s in g.stance.values())),
+        float(any(s == "trade" for s in g.stance.values())),
+        float("expansion" in notes or "settle" in notes),
+        float("milit" in notes or "defense" in notes or "attack" in notes),
+        float("tech" in notes or "research" in notes),
+        float("trade" in notes or "diploma" in notes),
     ]
     return torch.tensor(v, dtype=torch.float32)
 
 
-SCALAR_FEATURE_DIM = 6
+SCALAR_FEATURE_DIM = 20
+
+
+def _llm(info: Dict[str, Any]) -> Dict[str, Any]:
+    return (info or {}).get("llm_info") or {}
+
+
+def _city_total(cities: Dict[str, Any], key: str) -> float:
+    bag = cities.get("city_dict", cities) if isinstance(cities, dict) else {}
+    return float(sum((c.get(key) or 0) if isinstance(c, dict) else 0
+                      for c in bag.values()))
+
+
+def _unit_mix(units: Dict[str, Any]) -> Dict[str, float]:
+    bag = units.get("unit_dict", units) if isinstance(units, dict) else {}
+    mix = {"military": 0.0, "settler": 0.0, "worker": 0.0, "naval": 0.0,
+           "scout": 0.0, "other": 0.0}
+    mil_kw = ("warrior", "phalanx", "legion", "horsemen", "chariot", "archers",
+              "catapult", "knights", "pikemen", "musketeers", "riflemen",
+              "cannon", "cavalry", "dragoons", "artillery", "tank", "marines")
+    nav_kw = ("trireme", "caravel", "frigate", "ironclad", "destroyer",
+              "cruiser", "battleship", "submarine", "transport")
+    for rec in bag.values():
+        name = ""
+        if isinstance(rec, dict):
+            name = str(rec.get("name") or rec.get("type") or "").lower()
+        elif isinstance(rec, str):
+            name = rec.lower()
+        if any(k in name for k in mil_kw):
+            mix["military"] += 1.0
+        elif any(k in name for k in nav_kw):
+            mix["naval"] += 1.0
+        elif "settler" in name:
+            mix["settler"] += 1.0
+        elif "worker" in name or "engineer" in name:
+            mix["worker"] += 1.0
+        elif "scout" in name or "explor" in name:
+            mix["scout"] += 1.0
+        else:
+            mix["other"] += 1.0
+    return mix
 
 
 def scalar_feats(info: Dict[str, Any]) -> torch.Tensor:
-    llm_info = info.get("llm_info", {}) or {}
+    llm = _llm(info)
     turn = float(info.get("turn", 0))
-    n_players = len(llm_info.get("others_player", {}) or {})
-    return torch.tensor([
-        turn, n_players, 0.0, 0.0, 0.0, 0.0,
-    ][:SCALAR_FEATURE_DIM], dtype=torch.float32)
+    cities = llm.get("city", {}) or {}
+    units = llm.get("unit", {}) or {}
+    others_units = llm.get("others_unit", {}) or {}
+    others_cities = llm.get("others_city", {}) or {}
+    others_players = llm.get("others_player", {}) or {}
+    player = llm.get("player", {}) or {}
+
+    n_cities = len(cities.get("city_dict", cities) or {})
+    n_units = len(units.get("unit_dict", units) or {})
+    n_e_units = len(others_units)
+    n_e_cities = len(others_cities)
+    n_players = len(others_players)
+
+    gold = float(player.get("gold", 0) or 0)
+    science = float(player.get("science", 0) or player.get("bulbs", 0) or 0)
+    income = float(player.get("net_income", 0) or 0)
+    score = float(player.get("score", 0) or 0)
+
+    pop_total = _city_total(cities, "size") or _city_total(cities, "population")
+    prod_total = _city_total(cities, "shield_surplus") or _city_total(cities, "prod")
+
+    war_count = sum(1 for p in others_players.values()
+                     if isinstance(p, dict) and
+                     str(p.get("diplomatic_state", "")).lower() == "war")
+    peace_count = sum(1 for p in others_players.values()
+                      if isinstance(p, dict) and
+                      str(p.get("diplomatic_state", "")).lower() in ("peace", "alliance"))
+
+    mix = _unit_mix(units)
+    threat = float(n_e_units) / max(float(n_units), 1.0)
+
+    # Turn phase: 0=ancient(<50), 0.5=mid(50-150), 1=late(>=150).
+    phase = 0.0 if turn < 50 else (0.5 if turn < 150 else 1.0)
+
+    feats = [
+        turn / 200.0,
+        float(n_cities), float(n_units),
+        float(n_e_cities), float(n_e_units), float(n_players),
+        gold / 1000.0, science / 100.0, income / 100.0, score / 1000.0,
+        pop_total / 50.0, prod_total / 50.0,
+        float(war_count), float(peace_count),
+        threat, phase,
+        mix["military"], mix["settler"], mix["worker"], mix["naval"],
+    ]
+    return torch.tensor(feats[:SCALAR_FEATURE_DIM], dtype=torch.float32)
 
 
 class GoalConditionedPolicy(nn.Module):
