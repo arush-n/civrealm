@@ -8,7 +8,7 @@ class ParallelRunner:
     def __init__(self, env_name, agent):
         # Start ray process
         ray.init(local_mode=False, runtime_env={
-                 "worker_process_setup_hook": ray_logger_setup})
+                 "worker_process_setup_hook": ray_logger_setup}, num_gpus=0)
         self.logger = ray_logger_setup()
 
         self.agent = agent

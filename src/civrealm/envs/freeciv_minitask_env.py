@@ -77,13 +77,21 @@ FULLGAME_MINITASK_LIST = [
 class FreecivMinitaskEnv(FreecivBaseEnv):
     """ CivRealm environment for mini-game. """
 
-    def __init__(self, username: str = fc_args["minitask_username"], client_port: int = fc_args['client_port']):
-        super().__init__(username=username, client_port=client_port, is_minitask=True)
+    def __init__(self, username: str = fc_args["minitask_username"],
+                 client_port: int = fc_args['client_port'], timeouts=None):
+        super().__init__(
+            username=username,
+            client_port=client_port,
+            is_minitask=True,
+            timeouts=timeouts,
+        )
         fc_args['username'] = username
         self.filename = None
         self.task_type = None
         fc_args['debug.autosave'] = False
-        self._last_minitask_score = None
+        # Start dense minitask rewards from a zero baseline so one-step
+        # successes still produce a positive learning signal.
+        self._last_minitask_score = 0.0
         self.overall_mini_score = 0
 
     @staticmethod
@@ -157,7 +165,7 @@ class FreecivMinitaskEnv(FreecivBaseEnv):
         self.set_minitask(seed, minitask_pattern, max_id)
         observations, info = super().reset(seed, options)
         self._set_minitask_info(info)
-        self._last_minitask_score = None
+        self._last_minitask_score = 0.0
         return observations, info
 
     def set_minitask(self, seed, minitask_pattern, max_id):
@@ -199,8 +207,6 @@ class FreecivMinitaskEnv(FreecivBaseEnv):
         current_score = 0.0
         if metrics is None:
             return current_score
-        if self._last_minitask_score is None:
-            self._last_minitask_score = metrics['mini_score']
         current_score = metrics['mini_score'] - self._last_minitask_score
         self._last_minitask_score = metrics['mini_score']
         self.overall_mini_score = metrics['mini_score']

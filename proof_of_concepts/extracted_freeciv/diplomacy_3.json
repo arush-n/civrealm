@@ -1,0 +1,1474 @@
+{
+  "kind": "civteam.extracted_freeciv_slices.v1",
+  "slices": [
+    {
+      "turn": 9,
+      "role": "diplomat",
+      "source": "llm",
+      "ctrl_type": "dipl",
+      "actor_id": 3,
+      "expected_action": "add clause Ceasefire 1 0 3",
+      "legal_actions": [
+        "stop negotiation 3",
+        "add clause ShareMap 1 0 3",
+        "add clause ShareSeaMap 1 0 3",
+        "add clause Vision 1 0 3",
+        "add clause Embassy 1 0 3",
+        "add clause Ceasefire 1 0 3",
+        "add clause Peace 1 0 3",
+        "add clause Alliance 1 0 3",
+        "trade gold clause TradeGold 25 0 3",
+        "trade gold clause TradeGold 33 0 3",
+        "trade gold clause TradeGold 44 0 3",
+        "trade gold clause TradeGold 60 0 3",
+        "trade gold clause TradeGold 80 0 3",
+        "add clause ShareMap 1 3 0",
+        "add clause ShareSeaMap 1 3 0",
+        "add clause Vision 1 3 0",
+        "add clause Embassy 1 3 0",
+        "trade gold clause TradeGold 25 3 0",
+        "trade gold clause TradeGold 33 3 0",
+        "trade gold clause TradeGold 44 3 0",
+        "trade gold clause TradeGold 60 3 0",
+        "trade gold clause TradeGold 80 3 0",
+        "trade city clause TradeCity 128 0 3"
+      ],
+      "goal": {
+        "expansion": 0.16666666666666669,
+        "military": 0.16666666666666669,
+        "tech": 0.16666666666666669,
+        "diplomacy": 0.5000000000000001,
+        "primary_rival": 3,
+        "tech_focus": [
+          "trade",
+          "infrastructure"
+        ],
+        "build_focus": [
+          "roads",
+          "barracks"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "hostile"
+        },
+        "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 9,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 9,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": 3.0,
+          "is_alive": true,
+          "diplomatic_state": "War",
+          "love": 0.0,
+          "visible_units": 1,
+          "visible_cities": 0,
+          "threat": 0.55,
+          "trust": 0.2,
+          "stance": "hostile",
+          "strategy": "deter_and_deescalate",
+          "last_seen_turn": 9,
+          "evidence": [
+            "diplomatic_state=War",
+            "visible_units=1"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.55,
+        "mean_trust": 0.39999999999999997,
+        "primary_rival": 3,
+        "hostile_players": [
+          3
+        ],
+        "defense_posture": "deter"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "defense",
+          "keywords": [
+            "barracks",
+            "phalanx",
+            "warriors"
+          ],
+          "threat": 0.55,
+          "size": 1.0,
+          "reason": "defense planner requested protective production"
+        },
+        "128": {
+          "focus": "defense",
+          "keywords": [
+            "barracks",
+            "phalanx",
+            "warriors"
+          ],
+          "threat": 0.55,
+          "size": 1.0,
+          "reason": "defense planner requested protective production"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "normal",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": true,
+        "need_diplomacy": true,
+        "need_defense": true
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 9,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "consolidate",
+            "city_count": 2,
+            "target_cities": 2,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "granary",
+              "marketplace"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 9,
+          "agent": "defense_planner",
+          "caller": "diplomat",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {
+              "requested_by": "diplomat",
+              "goal": {
+                "expansion": 0.16666666666666669,
+                "military": 0.16666666666666669,
+                "tech": 0.16666666666666669,
+                "diplomacy": 0.5000000000000001,
+                "primary_rival": 3,
+                "tech_focus": [
+                  "trade",
+                  "infrastructure"
+                ],
+                "build_focus": [
+                  "roads",
+                  "barracks"
+                ],
+                "stance": {
+                  "1": "neutral",
+                  "2": "neutral",
+                  "3": "hostile"
+                },
+                "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+              },
+              "reason": "large_agent_context_build"
+            }
+          },
+          "report": {
+            "priority": "deter",
+            "posture": "deter",
+            "max_threat": 0.55,
+            "primary_rival": 3,
+            "city_keywords": [
+              "barracks",
+              "phalanx",
+              "warriors"
+            ],
+            "unit_orders": [
+              "fortify",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 9,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Bronze Working",
+              "Warrior Code",
+              "The Wheel",
+              "Mathematics"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "threat detected: prioritize deterrence tech"
+          }
+        },
+        "economy_planner": {
+          "turn": 9,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 60.0,
+              "science": 40.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 9,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.55,
+            "mean_trust": 0.39999999999999997,
+            "primary_rival": 3,
+            "hostile_players": [
+              3
+            ],
+            "defense_posture": "deter"
+          }
+        },
+        "city_plan": {
+          "turn": 9,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "defense",
+                "keywords": [
+                  "barracks",
+                  "phalanx",
+                  "warriors"
+                ],
+                "threat": 0.55,
+                "size": 1.0,
+                "reason": "defense planner requested protective production"
+              },
+              "128": {
+                "focus": "defense",
+                "keywords": [
+                  "barracks",
+                  "phalanx",
+                  "warriors"
+                ],
+                "threat": 0.55,
+                "size": 1.0,
+                "reason": "defense planner requested protective production"
+              }
+            },
+            "max_threat": 0.55
+          }
+        },
+        "interaction_budget": {
+          "turn": 9,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "normal",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": true,
+            "need_diplomacy": true,
+            "need_defense": true
+          }
+        }
+      },
+      "category": "diplomacy"
+    },
+    {
+      "turn": 10,
+      "role": "diplomat",
+      "source": "llm",
+      "ctrl_type": "dipl",
+      "actor_id": 3,
+      "expected_action": "add clause Ceasefire 1 0 3",
+      "legal_actions": [
+        "stop negotiation 3",
+        "add clause ShareMap 1 0 3",
+        "add clause ShareSeaMap 1 0 3",
+        "add clause Vision 1 0 3",
+        "add clause Embassy 1 0 3",
+        "add clause Ceasefire 1 0 3",
+        "add clause Peace 1 0 3",
+        "add clause Alliance 1 0 3",
+        "trade gold clause TradeGold 25 0 3",
+        "trade gold clause TradeGold 33 0 3",
+        "trade gold clause TradeGold 44 0 3",
+        "trade gold clause TradeGold 60 0 3",
+        "trade gold clause TradeGold 80 0 3",
+        "add clause ShareMap 1 3 0",
+        "add clause ShareSeaMap 1 3 0",
+        "add clause Vision 1 3 0",
+        "add clause Embassy 1 3 0",
+        "trade gold clause TradeGold 25 3 0",
+        "trade gold clause TradeGold 33 3 0",
+        "trade gold clause TradeGold 44 3 0",
+        "trade gold clause TradeGold 60 3 0",
+        "trade gold clause TradeGold 80 3 0",
+        "trade city clause TradeCity 128 0 3"
+      ],
+      "goal": {
+        "expansion": 0.16666666666666669,
+        "military": 0.16666666666666669,
+        "tech": 0.16666666666666669,
+        "diplomacy": 0.5000000000000001,
+        "primary_rival": 3,
+        "tech_focus": [
+          "trade",
+          "infrastructure"
+        ],
+        "build_focus": [
+          "roads",
+          "barracks"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "hostile"
+        },
+        "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 10,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 10,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": 3.0,
+          "is_alive": true,
+          "diplomatic_state": "War",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.45,
+          "trust": 0.2,
+          "stance": "hostile",
+          "strategy": "deter_and_deescalate",
+          "last_seen_turn": 10,
+          "evidence": [
+            "diplomatic_state=War"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.45,
+        "mean_trust": 0.39999999999999997,
+        "primary_rival": 3,
+        "hostile_players": [
+          3
+        ],
+        "defense_posture": "deter"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "defense",
+          "keywords": [
+            "barracks",
+            "phalanx",
+            "warriors"
+          ],
+          "threat": 0.45,
+          "size": 1.0,
+          "reason": "defense planner requested protective production"
+        },
+        "128": {
+          "focus": "defense",
+          "keywords": [
+            "barracks",
+            "phalanx",
+            "warriors"
+          ],
+          "threat": 0.45,
+          "size": 1.0,
+          "reason": "defense planner requested protective production"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "normal",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": true,
+        "need_diplomacy": true,
+        "need_defense": true
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 10,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "consolidate",
+            "city_count": 2,
+            "target_cities": 2,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "granary",
+              "marketplace"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 10,
+          "agent": "defense_planner",
+          "caller": "diplomat",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {
+              "requested_by": "diplomat",
+              "goal": {
+                "expansion": 0.16666666666666669,
+                "military": 0.16666666666666669,
+                "tech": 0.16666666666666669,
+                "diplomacy": 0.5000000000000001,
+                "primary_rival": 3,
+                "tech_focus": [
+                  "trade",
+                  "infrastructure"
+                ],
+                "build_focus": [
+                  "roads",
+                  "barracks"
+                ],
+                "stance": {
+                  "1": "neutral",
+                  "2": "neutral",
+                  "3": "hostile"
+                },
+                "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+              },
+              "reason": "large_agent_context_build"
+            }
+          },
+          "report": {
+            "priority": "deter",
+            "posture": "deter",
+            "max_threat": 0.45,
+            "primary_rival": 3,
+            "city_keywords": [
+              "barracks",
+              "phalanx",
+              "warriors"
+            ],
+            "unit_orders": [
+              "fortify",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 10,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 10,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 50.0,
+              "science": 50.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 10,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.45,
+            "mean_trust": 0.39999999999999997,
+            "primary_rival": 3,
+            "hostile_players": [
+              3
+            ],
+            "defense_posture": "deter"
+          }
+        },
+        "city_plan": {
+          "turn": 10,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "defense",
+                "keywords": [
+                  "barracks",
+                  "phalanx",
+                  "warriors"
+                ],
+                "threat": 0.45,
+                "size": 1.0,
+                "reason": "defense planner requested protective production"
+              },
+              "128": {
+                "focus": "defense",
+                "keywords": [
+                  "barracks",
+                  "phalanx",
+                  "warriors"
+                ],
+                "threat": 0.45,
+                "size": 1.0,
+                "reason": "defense planner requested protective production"
+              }
+            },
+            "max_threat": 0.45
+          }
+        },
+        "interaction_budget": {
+          "turn": 10,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "normal",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": true,
+            "need_diplomacy": true,
+            "need_defense": true
+          }
+        }
+      },
+      "category": "diplomacy"
+    },
+    {
+      "turn": 11,
+      "role": "diplomat",
+      "source": "heuristic",
+      "ctrl_type": "dipl",
+      "actor_id": 3,
+      "expected_action": "accept treaty 3",
+      "legal_actions": [
+        "stop negotiation 3",
+        "accept treaty 3",
+        "add clause ShareMap 1 0 3",
+        "add clause ShareSeaMap 1 0 3",
+        "add clause Vision 1 0 3",
+        "add clause Embassy 1 0 3",
+        "remove clause Ceasefire 1 0 3",
+        "add clause Peace 1 0 3",
+        "add clause Alliance 1 0 3",
+        "trade gold clause TradeGold 25 0 3",
+        "trade gold clause TradeGold 33 0 3",
+        "trade gold clause TradeGold 44 0 3",
+        "trade gold clause TradeGold 60 0 3",
+        "trade gold clause TradeGold 80 0 3",
+        "add clause ShareMap 1 3 0",
+        "add clause ShareSeaMap 1 3 0",
+        "add clause Vision 1 3 0",
+        "add clause Embassy 1 3 0",
+        "trade gold clause TradeGold 25 3 0",
+        "trade gold clause TradeGold 33 3 0",
+        "trade gold clause TradeGold 44 3 0",
+        "trade gold clause TradeGold 60 3 0",
+        "trade gold clause TradeGold 80 3 0",
+        "trade city clause TradeCity 128 0 3"
+      ],
+      "goal": {
+        "expansion": 0.16666666666666669,
+        "military": 0.16666666666666669,
+        "tech": 0.16666666666666669,
+        "diplomacy": 0.5000000000000001,
+        "primary_rival": 3,
+        "tech_focus": [
+          "trade",
+          "infrastructure"
+        ],
+        "build_focus": [
+          "roads",
+          "barracks"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "hostile"
+        },
+        "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 11,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 11,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": 3.0,
+          "is_alive": true,
+          "diplomatic_state": "War",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.45,
+          "trust": 0.2,
+          "stance": "hostile",
+          "strategy": "deter_and_deescalate",
+          "last_seen_turn": 11,
+          "evidence": [
+            "diplomatic_state=War"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.45,
+        "mean_trust": 0.39999999999999997,
+        "primary_rival": 3,
+        "hostile_players": [
+          3
+        ],
+        "defense_posture": "deter"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "defense",
+          "keywords": [
+            "barracks",
+            "phalanx",
+            "warriors"
+          ],
+          "threat": 0.45,
+          "size": 1.0,
+          "reason": "defense planner requested protective production"
+        },
+        "128": {
+          "focus": "defense",
+          "keywords": [
+            "barracks",
+            "phalanx",
+            "warriors"
+          ],
+          "threat": 0.45,
+          "size": 1.0,
+          "reason": "defense planner requested protective production"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "normal",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": true,
+        "need_diplomacy": true,
+        "need_defense": true
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 11,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "consolidate",
+            "city_count": 2,
+            "target_cities": 2,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "granary",
+              "marketplace"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 11,
+          "agent": "defense_planner",
+          "caller": "diplomat",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {
+              "requested_by": "diplomat",
+              "goal": {
+                "expansion": 0.16666666666666669,
+                "military": 0.16666666666666669,
+                "tech": 0.16666666666666669,
+                "diplomacy": 0.5000000000000001,
+                "primary_rival": 3,
+                "tech_focus": [
+                  "trade",
+                  "infrastructure"
+                ],
+                "build_focus": [
+                  "roads",
+                  "barracks"
+                ],
+                "stance": {
+                  "1": "neutral",
+                  "2": "neutral",
+                  "3": "hostile"
+                },
+                "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+              },
+              "reason": "large_agent_context_build"
+            }
+          },
+          "report": {
+            "priority": "deter",
+            "posture": "deter",
+            "max_threat": 0.45,
+            "primary_rival": 3,
+            "city_keywords": [
+              "barracks",
+              "phalanx",
+              "warriors"
+            ],
+            "unit_orders": [
+              "fortify",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 11,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 11,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 50.0,
+              "science": 50.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 11,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.45,
+            "mean_trust": 0.39999999999999997,
+            "primary_rival": 3,
+            "hostile_players": [
+              3
+            ],
+            "defense_posture": "deter"
+          }
+        },
+        "city_plan": {
+          "turn": 11,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "defense",
+                "keywords": [
+                  "barracks",
+                  "phalanx",
+                  "warriors"
+                ],
+                "threat": 0.45,
+                "size": 1.0,
+                "reason": "defense planner requested protective production"
+              },
+              "128": {
+                "focus": "defense",
+                "keywords": [
+                  "barracks",
+                  "phalanx",
+                  "warriors"
+                ],
+                "threat": 0.45,
+                "size": 1.0,
+                "reason": "defense planner requested protective production"
+              }
+            },
+            "max_threat": 0.45
+          }
+        },
+        "interaction_budget": {
+          "turn": 11,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.16666666666666669,
+              "military": 0.16666666666666669,
+              "tech": 0.16666666666666669,
+              "diplomacy": 0.5000000000000001,
+              "primary_rival": 3,
+              "tech_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "build_focus": [
+                "roads",
+                "barracks"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "hostile"
+              },
+              "notes": "Maintain low threat while building trade routes to P1, P2, and P3. Prioritize infrastructure to unlock trade techs. Avoid direct conflict until trade opportunities arise.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "normal",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": true,
+            "need_diplomacy": true,
+            "need_defense": true
+          }
+        }
+      },
+      "category": "diplomacy"
+    }
+  ]
+}

@@ -219,7 +219,7 @@ class GameCtrl(CivPropController):
 
                 evaluations[ptag_name][pplayer].append(value)
 
-        game_scores_folder = f"game_scores/{time.strftime('%Y-%m-%d-%H:%M:%S')}-{self.ws_client.client_port}"
+        game_scores_folder = f"game_scores/{time.strftime('%Y-%m-%d-%H-%M-%S')}-{self.ws_client.client_port}"
         if not os.path.exists(game_scores_folder):
             os.makedirs(game_scores_folder)
 

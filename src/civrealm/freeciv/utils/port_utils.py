@@ -7,7 +7,7 @@ import urllib.request
 from copy import copy
 from datetime import datetime
 from html.parser import HTMLParser
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin
 
 from filelock import FileLock
@@ -42,8 +42,16 @@ class PortStatus:
         lock_file=os.path.join(TEMP_DIR, "civrealm.lock"),
     ):
         self.status_parser = PortStatusParser(host_url, status_url)
-        self.status_parser.update()
-        self.service_birth = self.status_parser.data[fc_web_args['client_port']]["first_birth"]
+        self._init_error = None
+        try:
+            self.status_parser.update()
+            self.service_birth = self.status_parser.data[fc_web_args['client_port']]["first_birth"]
+        except ValueError as exc:
+            # Offline unit tests import CivRealm env modules without a running
+            # Freeciv web service. Defer the hard failure until a live port is
+            # actually requested.
+            self._init_error = exc
+            self.service_birth = "offline"
         self.dev_ports = dev_ports
         self.lock_file = lock_file+f"_{fc_args['host']}_{fc_web_args['port']}"
         self.occupied_ports_file = os.path.join(
@@ -75,7 +83,12 @@ class PortStatus:
         """
         the current status of all ports.
         """
-        self.status_parser.update()
+        try:
+            self.status_parser.update()
+            self._init_error = None
+        except ValueError as exc:
+            self._init_error = exc
+            raise
         data = self.status_parser.data
         if self._cache != {}:
             for port, subdict in data.items():
@@ -181,7 +194,7 @@ class PortStatus:
         )
         return occupied_ports
 
-    def get(self, port=None):
+    def get(self, port=None, timeout_sec=None):
         """
         get the specified port or the next empty port (port=None) in a thread-safe way.
         """
@@ -192,6 +205,11 @@ class PortStatus:
                               for line in lines]
 
             empties = []
+            deadline = (
+                time.monotonic() + float(timeout_sec)
+                if timeout_sec is not None
+                else None
+            )
             while True:
                 time.sleep(0.05)
                 ports_data = self._check_release(ports_data)
@@ -208,6 +226,12 @@ class PortStatus:
                         empties, key=lambda port: status[port]["restart"])
                     time.sleep(0.05)
                     break
+                if deadline is not None and time.monotonic() >= deadline:
+                    target = f" {port}" if port is not None else ""
+                    raise TimeoutError(
+                        f"No idle Freeciv multiplayer port{target}; "
+                        f"available={empties}, occupied={occupied_ports}"
+                    )
 
             status = self.status
             ports_data.append(
@@ -234,10 +258,12 @@ class PortStatus:
 
 
 class PortStatusParser(HTMLParser):
-    def __init__(self, host_url, status_url):
+    def __init__(self, host_url, status_url, timeout=2.0, max_update_retries=2):
         super().__init__()
         self.host_url = host_url
         self.status_purl = status_url
+        self.timeout = timeout
+        self.max_update_retries = max_update_retries
         self.data = {}
         self.current_port = None
         self.current_link = ""
@@ -247,22 +273,29 @@ class PortStatusParser(HTMLParser):
             r".*Process status: (?P<status>[a-zA-Z]+).*Process Uptime: (?P<uptime>\d+).*count (?P<user>\d+).*"
         )
 
-    def update(self):
+    def update(self, retries=None):
         self.data = {}
+        retries = self.max_update_retries if retries is None else retries
         try:
             with urllib.request.urlopen(
-                urljoin(self.host_url, self.status_purl)
+                urljoin(self.host_url, self.status_purl),
+                timeout=self.timeout,
             ) as response:
                 html = response.read()
-        except HTTPError as error:
+        except (HTTPError, TimeoutError, URLError) as error:
             raise ValueError(
                 f"Cannot open status_purl {self.status_purl} host {self.host_url}",
             ) from error
 
         self.feed(str(html))
         if fc_web_args['client_port'] not in self.data:
+            if retries <= 0:
+                raise TimeoutError(
+                    f"Freeciv status page did not expose client port "
+                    f"{fc_web_args['client_port']}"
+                )
             time.sleep(0.05)
-            self.update()
+            self.update(retries=retries - 1)
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
@@ -309,7 +342,7 @@ class PortStatusParser(HTMLParser):
 
     def parse_port_html(self, port_url):
         now = time.time()
-        with urllib.request.urlopen(self.host_url + port_url) as response:
+        with urllib.request.urlopen(self.host_url + port_url, timeout=self.timeout) as response:
             html = response.read()
         result = self.port_parser.match(str(html))
         if result is None:

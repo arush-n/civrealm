@@ -1,0 +1,5316 @@
+{
+  "kind": "civteam.extracted_freeciv_slices.v1",
+  "slices": [
+    {
+      "turn": 1,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 121,
+      "expected_action": "produce Settlers",
+      "legal_actions": [
+        "produce Settlers",
+        "produce Barracks",
+        "produce Coinage"
+      ],
+      "goal": {
+        "expansion": 0.15,
+        "military": 0.1,
+        "tech": 0.25,
+        "diplomacy": 0.5,
+        "primary_rival": null,
+        "tech_focus": [
+          "trade",
+          "infrastructure",
+          "defense"
+        ],
+        "build_focus": [
+          "trade",
+          "infrastructure"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 1,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 1,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 1,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "normal",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": true,
+        "need_diplomacy": true,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 1,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "produce_settlers",
+            "city_count": 1,
+            "target_cities": 2,
+            "settler_action_count": 0,
+            "worker_action_count": 0,
+            "build_keywords": [
+              "settlers",
+              "granary"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 1,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 1,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 1,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 40.0,
+              "science": 60.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 1,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 1,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 1,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 1,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "normal",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": true,
+            "need_diplomacy": true,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "city_growth"
+    },
+    {
+      "turn": 2,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 121,
+      "expected_action": "produce Warriors",
+      "legal_actions": [
+        "produce Warriors",
+        "produce Barracks",
+        "produce Coinage"
+      ],
+      "goal": {
+        "expansion": 0.15,
+        "military": 0.1,
+        "tech": 0.25,
+        "diplomacy": 0.5,
+        "primary_rival": null,
+        "tech_focus": [
+          "trade",
+          "infrastructure",
+          "defense"
+        ],
+        "build_focus": [
+          "trade",
+          "infrastructure"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 2,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 2,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 2,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "normal",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": true,
+        "need_diplomacy": true,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 2,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "produce_settlers",
+            "city_count": 1,
+            "target_cities": 2,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "settlers",
+              "granary"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 2,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 2,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 2,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 50.0,
+              "science": 50.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 2,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 2,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 1,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 2,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "normal",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": true,
+            "need_diplomacy": true,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "city_military"
+    },
+    {
+      "turn": 3,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 121,
+      "expected_action": "produce Coinage",
+      "legal_actions": [
+        "produce Settlers",
+        "produce Barracks",
+        "produce Coinage"
+      ],
+      "goal": {
+        "expansion": 0.15,
+        "military": 0.1,
+        "tech": 0.25,
+        "diplomacy": 0.5,
+        "primary_rival": null,
+        "tech_focus": [
+          "trade",
+          "infrastructure",
+          "defense"
+        ],
+        "build_focus": [
+          "trade",
+          "infrastructure"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 3,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 3,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 3,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        },
+        "128": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "normal",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": true,
+        "need_diplomacy": true,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 3,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "consolidate",
+            "city_count": 2,
+            "target_cities": 2,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "granary",
+              "marketplace"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 3,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 3,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 3,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 50.0,
+              "science": 50.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 3,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 3,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              },
+              "128": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 3,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "normal",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": true,
+            "need_diplomacy": true,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "city_economy"
+    },
+    {
+      "turn": 3,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 128,
+      "expected_action": "produce Coinage",
+      "legal_actions": [
+        "produce Settlers",
+        "produce Barracks",
+        "produce Coinage"
+      ],
+      "goal": {
+        "expansion": 0.15,
+        "military": 0.1,
+        "tech": 0.25,
+        "diplomacy": 0.5,
+        "primary_rival": null,
+        "tech_focus": [
+          "trade",
+          "infrastructure",
+          "defense"
+        ],
+        "build_focus": [
+          "trade",
+          "infrastructure"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 3,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 3,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 3,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        },
+        "128": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "normal",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": true,
+        "need_diplomacy": true,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 3,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "consolidate",
+            "city_count": 2,
+            "target_cities": 2,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "granary",
+              "marketplace"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 3,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 3,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 3,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 50.0,
+              "science": 50.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 3,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 3,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              },
+              "128": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 3,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "normal",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": true,
+            "need_diplomacy": true,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "city_economy"
+    },
+    {
+      "turn": 4,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 121,
+      "expected_action": "produce Warriors",
+      "legal_actions": [
+        "produce Settlers",
+        "produce Warriors",
+        "produce Barracks"
+      ],
+      "goal": {
+        "expansion": 0.15,
+        "military": 0.1,
+        "tech": 0.25,
+        "diplomacy": 0.5,
+        "primary_rival": null,
+        "tech_focus": [
+          "trade",
+          "infrastructure",
+          "defense"
+        ],
+        "build_focus": [
+          "trade",
+          "infrastructure"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 4,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 4,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 4,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        },
+        "128": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "normal",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": true,
+        "need_diplomacy": true,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 4,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "consolidate",
+            "city_count": 2,
+            "target_cities": 2,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "granary",
+              "marketplace"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 4,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 4,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 4,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 50.0,
+              "science": 50.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 4,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 4,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              },
+              "128": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 4,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "normal",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": true,
+            "need_diplomacy": true,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "city_military"
+    },
+    {
+      "turn": 4,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 128,
+      "expected_action": "produce Settlers",
+      "legal_actions": [
+        "produce Settlers",
+        "produce Warriors",
+        "produce Barracks"
+      ],
+      "goal": {
+        "expansion": 0.15,
+        "military": 0.1,
+        "tech": 0.25,
+        "diplomacy": 0.5,
+        "primary_rival": null,
+        "tech_focus": [
+          "trade",
+          "infrastructure",
+          "defense"
+        ],
+        "build_focus": [
+          "trade",
+          "infrastructure"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 4,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 4,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 4,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        },
+        "128": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "normal",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": true,
+        "need_diplomacy": true,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 4,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "consolidate",
+            "city_count": 2,
+            "target_cities": 2,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "granary",
+              "marketplace"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 4,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 4,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 4,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 50.0,
+              "science": 50.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 4,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 4,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              },
+              "128": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 4,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.15,
+              "military": 0.1,
+              "tech": 0.25,
+              "diplomacy": 0.5,
+              "primary_rival": null,
+              "tech_focus": [
+                "trade",
+                "infrastructure",
+                "defense"
+              ],
+              "build_focus": [
+                "trade",
+                "infrastructure"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "All three neutral, cautious-probe civilizations are currently isolated with no visible threats or cities. The optimal strategy is to initiate trade treaties to establish a stable economic foundation a; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "normal",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": true,
+            "need_diplomacy": true,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "city_growth"
+    },
+    {
+      "turn": 5,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 128,
+      "expected_action": "produce Coinage",
+      "legal_actions": [
+        "city unwork 15 -1 -2",
+        "produce Warriors",
+        "produce Barracks",
+        "produce Coinage"
+      ],
+      "goal": {
+        "expansion": 0.35,
+        "military": 0.25,
+        "tech": 0.3,
+        "diplomacy": 0.09999999999999999,
+        "primary_rival": 2,
+        "tech_focus": [
+          "Trade",
+          "Infrastructure"
+        ],
+        "build_focus": [
+          "Roads",
+          "Supply Lines"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 5,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 5,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 5,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        },
+        "128": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "tiny",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": false,
+        "need_diplomacy": false,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 5,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "produce_settlers",
+            "city_count": 2,
+            "target_cities": 3,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "settlers",
+              "granary"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 5,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 5,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 5,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 50.0,
+              "science": 50.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 5,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 5,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              },
+              "128": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 5,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "tiny",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": false,
+            "need_diplomacy": false,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "city_economy"
+    },
+    {
+      "turn": 5,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 121,
+      "expected_action": "city unwork 6 -1 1",
+      "legal_actions": [
+        "city unwork 6 -1 1",
+        "city buy production",
+        "produce Settlers",
+        "produce Barracks",
+        "produce Coinage"
+      ],
+      "goal": {
+        "expansion": 0.35,
+        "military": 0.25,
+        "tech": 0.3,
+        "diplomacy": 0.09999999999999999,
+        "primary_rival": 2,
+        "tech_focus": [
+          "Trade",
+          "Infrastructure"
+        ],
+        "build_focus": [
+          "Roads",
+          "Supply Lines"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 5,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 5,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 5,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        },
+        "128": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "tiny",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": false,
+        "need_diplomacy": false,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 5,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "produce_settlers",
+            "city_count": 2,
+            "target_cities": 3,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "settlers",
+              "granary"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 5,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 5,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 5,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 50.0,
+              "science": 50.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 5,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 5,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              },
+              "128": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 5,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "tiny",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": false,
+            "need_diplomacy": false,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "other"
+    },
+    {
+      "turn": 6,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 128,
+      "expected_action": "produce Barracks",
+      "legal_actions": [
+        "produce Settlers",
+        "produce Warriors",
+        "produce Barracks"
+      ],
+      "goal": {
+        "expansion": 0.35,
+        "military": 0.25,
+        "tech": 0.3,
+        "diplomacy": 0.09999999999999999,
+        "primary_rival": 2,
+        "tech_focus": [
+          "Trade",
+          "Infrastructure"
+        ],
+        "build_focus": [
+          "Roads",
+          "Supply Lines"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 6,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 6,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 6,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        },
+        "128": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "tiny",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": false,
+        "need_diplomacy": false,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 6,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "produce_settlers",
+            "city_count": 2,
+            "target_cities": 3,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "settlers",
+              "granary"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 6,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 6,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 6,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 60.0,
+              "science": 40.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 6,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 6,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              },
+              "128": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 6,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "tiny",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": false,
+            "need_diplomacy": false,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "city_military"
+    },
+    {
+      "turn": 6,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 121,
+      "expected_action": "produce Barracks",
+      "legal_actions": [
+        "produce Settlers",
+        "produce Barracks",
+        "produce Coinage"
+      ],
+      "goal": {
+        "expansion": 0.35,
+        "military": 0.25,
+        "tech": 0.3,
+        "diplomacy": 0.09999999999999999,
+        "primary_rival": 2,
+        "tech_focus": [
+          "Trade",
+          "Infrastructure"
+        ],
+        "build_focus": [
+          "Roads",
+          "Supply Lines"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 6,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 6,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 6,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        },
+        "128": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "tiny",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": false,
+        "need_diplomacy": false,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 6,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "produce_settlers",
+            "city_count": 2,
+            "target_cities": 3,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "settlers",
+              "granary"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 6,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 6,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 6,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 60.0,
+              "science": 40.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 6,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 6,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              },
+              "128": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 6,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "tiny",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": false,
+            "need_diplomacy": false,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "city_military"
+    },
+    {
+      "turn": 7,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 121,
+      "expected_action": "city work 14 -2 1",
+      "legal_actions": [
+        "city work 13 -2 -1",
+        "city work 9 -2 0",
+        "city work 14 -2 1",
+        "city work 15 -1 -2",
+        "city work 5 -1 -1",
+        "city work 1 -1 0",
+        "city work 6 -1 1",
+        "city work 16 -1 2",
+        "city work 10 0 -2",
+        "city work 2 0 -1",
+        "city work 3 0 1",
+        "city work 11 0 2",
+        "city work 17 1 -2",
+        "city work 7 1 -1",
+        "city work 4 1 0",
+        "city work 8 1 1",
+        "city work 18 1 2",
+        "city work 19 2 -1",
+        "city work 12 2 0",
+        "city work 20 2 1",
+        "city buy production",
+        "city change specialist 0",
+        "produce Settlers",
+        "produce Warriors",
+        "produce Coinage"
+      ],
+      "goal": {
+        "expansion": 0.35,
+        "military": 0.25,
+        "tech": 0.3,
+        "diplomacy": 0.09999999999999999,
+        "primary_rival": 2,
+        "tech_focus": [
+          "Trade",
+          "Infrastructure"
+        ],
+        "build_focus": [
+          "Roads",
+          "Supply Lines"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 7,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 7,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 7,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        },
+        "128": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "tiny",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": false,
+        "need_diplomacy": false,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 7,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "produce_settlers",
+            "city_count": 2,
+            "target_cities": 3,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "settlers",
+              "granary"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 7,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 7,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 7,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 60.0,
+              "science": 40.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 7,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 7,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              },
+              "128": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 7,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "tiny",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": false,
+            "need_diplomacy": false,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "other"
+    },
+    {
+      "turn": 7,
+      "role": "governor",
+      "source": "tensor_policy",
+      "ctrl_type": "city",
+      "actor_id": 128,
+      "expected_action": "produce Coinage",
+      "legal_actions": [
+        "city unwork 15 -1 -2",
+        "city buy production",
+        "produce Settlers",
+        "produce Warriors",
+        "produce Coinage"
+      ],
+      "goal": {
+        "expansion": 0.35,
+        "military": 0.25,
+        "tech": 0.3,
+        "diplomacy": 0.09999999999999999,
+        "primary_rival": 2,
+        "tech_focus": [
+          "Trade",
+          "Infrastructure"
+        ],
+        "build_focus": [
+          "Roads",
+          "Supply Lines"
+        ],
+        "stance": {
+          "1": "neutral",
+          "2": "neutral",
+          "3": "neutral"
+        },
+        "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+      },
+      "foreign_relations": {
+        "1": {
+          "player_id": 1,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 7,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "2": {
+          "player_id": 2,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 7,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        },
+        "3": {
+          "player_id": 3,
+          "score": -1.0,
+          "is_alive": true,
+          "diplomatic_state": "No contact",
+          "love": 0.0,
+          "visible_units": 0,
+          "visible_cities": 0,
+          "threat": 0.0,
+          "trust": 0.5,
+          "stance": "neutral",
+          "strategy": "cautious_probe",
+          "last_seen_turn": 7,
+          "evidence": [
+            "diplomatic_state=No contact"
+          ]
+        }
+      },
+      "fronts": {
+        "max_threat": 0.0,
+        "mean_trust": 0.5,
+        "primary_rival": null,
+        "hostile_players": [],
+        "defense_posture": "normal"
+      },
+      "city_plans": {
+        "121": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        },
+        "128": {
+          "focus": "economy",
+          "keywords": [
+            "marketplace",
+            "granary",
+            "library"
+          ],
+          "threat": 0.0,
+          "size": 1.0,
+          "reason": "balanced posture: compound city value"
+        }
+      },
+      "strategic_flags": {
+        "llm_budget_mode": "tiny",
+        "prefer_tensor_for_units": true,
+        "prefer_llm_for_diplomacy": false,
+        "need_diplomacy": false,
+        "need_defense": false
+      },
+      "subagent_reports": {
+        "settlement_planner": {
+          "turn": 7,
+          "agent": "settlement_planner",
+          "caller": "coordinator",
+          "purpose": "decide whether expansion needs settlers, workers, or consolidation",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "produce_settlers",
+            "city_count": 2,
+            "target_cities": 3,
+            "settler_action_count": 0,
+            "worker_action_count": 2,
+            "build_keywords": [
+              "settlers",
+              "granary"
+            ]
+          }
+        },
+        "defense_planner": {
+          "turn": 7,
+          "agent": "defense_planner",
+          "caller": "coordinator",
+          "purpose": "convert threat/front state into defensive priorities",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "priority": "patrol",
+            "posture": "normal",
+            "max_threat": 0.0,
+            "primary_rival": null,
+            "city_keywords": [
+              "granary",
+              "barracks"
+            ],
+            "unit_orders": [
+              "explore",
+              "sentry"
+            ]
+          }
+        },
+        "research_planner": {
+          "turn": 7,
+          "agent": "research_planner",
+          "caller": "coordinator",
+          "purpose": "rank technology intent from goals, threats, and legal choices",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "queue": [
+              "Pottery",
+              "Currency",
+              "The Wheel",
+              "Map Making"
+            ],
+            "legal_count": 87,
+            "legal_sample": [
+              "set_tech_goal_Advanced Flight_1",
+              "research_tech_Alphabet_2",
+              "set_tech_goal_Amphibious Warfare_3",
+              "set_tech_goal_Astronomy_4",
+              "set_tech_goal_Atomic Theory_5",
+              "set_tech_goal_Automobile_6",
+              "set_tech_goal_Banking_7",
+              "set_tech_goal_Bridge Building_8"
+            ],
+            "rationale": "balanced early utility"
+          }
+        },
+        "economy_planner": {
+          "turn": 7,
+          "agent": "economy_planner",
+          "caller": "coordinator",
+          "purpose": "summarize budget posture and government/tax pressure",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "posture": "balanced",
+            "government": "Despotism",
+            "current_rates": {
+              "tax": 60.0,
+              "science": 40.0,
+              "luxury": 0.0
+            },
+            "target_rates": {
+              "science": 50,
+              "tax": 50,
+              "luxury": 0
+            },
+            "rationale": "align rates with current strategic weights"
+          }
+        },
+        "threat_map": {
+          "turn": 7,
+          "agent": "threat_map",
+          "caller": "coordinator",
+          "purpose": "compress opponent pressure into front posture",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "max_threat": 0.0,
+            "mean_trust": 0.5,
+            "primary_rival": null,
+            "hostile_players": [],
+            "defense_posture": "normal"
+          }
+        },
+        "city_plan": {
+          "turn": 7,
+          "agent": "city_plan",
+          "caller": "coordinator",
+          "purpose": "assign each city a production focus",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "city_count": 2,
+            "plans": {
+              "121": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              },
+              "128": {
+                "focus": "economy",
+                "keywords": [
+                  "marketplace",
+                  "granary",
+                  "library"
+                ],
+                "threat": 0.0,
+                "size": 1.0,
+                "reason": "balanced posture: compound city value"
+              }
+            },
+            "max_threat": 0.0
+          }
+        },
+        "interaction_budget": {
+          "turn": 7,
+          "agent": "interaction_budget",
+          "caller": "coordinator",
+          "purpose": "route expensive reasoning only to high-value decisions",
+          "inputs": {
+            "goal": {
+              "expansion": 0.35,
+              "military": 0.25,
+              "tech": 0.3,
+              "diplomacy": 0.09999999999999999,
+              "primary_rival": 2,
+              "tech_focus": [
+                "Trade",
+                "Infrastructure"
+              ],
+              "build_focus": [
+                "Roads",
+                "Supply Lines"
+              ],
+              "stance": {
+                "1": "neutral",
+                "2": "neutral",
+                "3": "neutral"
+              },
+              "notes": "Maintain defensive posture while securing trade routes. Avoid direct conflict with P1, P2, P3 until trust thresholds are met. Prioritize economic stability to fund future expansion.; relations: - P1: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0\n- P2: state=No contact stance=neutral strategy=cautious_probe threat=0.00 trust=0.50 visible_units=0 visible_cities=0"
+            },
+            "payload": {}
+          },
+          "report": {
+            "llm_budget_mode": "tiny",
+            "prefer_tensor_for_units": true,
+            "prefer_llm_for_diplomacy": false,
+            "need_diplomacy": false,
+            "need_defense": false
+          }
+        }
+      },
+      "category": "city_economy"
+    }
+  ]
+}

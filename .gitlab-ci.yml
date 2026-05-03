@@ -88,3 +88,17 @@ test_python3.11:
   extends:
     - .before_script_template
   <<: *python_test_template
+
+bc_promotion_regression_python3.11:
+  image: python:3.11
+  extends:
+    - .before_script_template
+  stage: tests
+  script:
+    - "pip install -e .[dev] -i https://pypi.tuna.tsinghua.edu.cn/simple"
+    - "pytest -vv -x -o addopts='' --import-mode=importlib tests/civ_team/test_bc_promotion_regression.py tests/civ_team/test_bc_stage2_promotion_regression.py tests/civ_team/test_training_promotion.py tests/civ_team/test_trace_training_architecture.py"
+  allow_failure: false
+  tags:
+    - civ-pytest
+  only:
+    - dev

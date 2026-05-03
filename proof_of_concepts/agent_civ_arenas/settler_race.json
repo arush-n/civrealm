@@ -1,0 +1,36 @@
+{
+  "scenario_id": "settler_race",
+  "max_turns": 10,
+  "map_city_slots": 7,
+  "description": "Two civs race to expand into scarce city slots.",
+  "civs": [
+    {
+      "civ_id": 0,
+      "name": "Ada",
+      "cities": 1,
+      "population": 2.0,
+      "workers": 1,
+      "settlers": 2,
+      "military": 0.8,
+      "science": 0.0,
+      "gold": 8.0,
+      "production": 0.0,
+      "techs": [],
+      "strategy": {"expansion": 0.55, "military": 0.15, "tech": 0.15, "diplomacy": 0.15}
+    },
+    {
+      "civ_id": 1,
+      "name": "Babbage",
+      "cities": 1,
+      "population": 2.0,
+      "workers": 1,
+      "settlers": 2,
+      "military": 0.8,
+      "science": 0.0,
+      "gold": 8.0,
+      "production": 0.0,
+      "techs": [],
+      "strategy": {"expansion": 0.55, "military": 0.15, "tech": 0.15, "diplomacy": 0.15}
+    }
+  ]
+}

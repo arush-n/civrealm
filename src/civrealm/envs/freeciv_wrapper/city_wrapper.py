@@ -8,6 +8,7 @@ class PersistentCityProduction(Wrapper):
         self.__turn = -1
 
     def info(self, info, observation):
+        city_actions = ((info or {}).get("available_actions") or {}).get("city") or {}
         for city_id, city in observation.get("city", {}).items():
             if (
                 (city["owner"] ==
@@ -15,9 +16,9 @@ class PersistentCityProduction(Wrapper):
                 and (city["prod_process"] != 0)
                 and (self.__turn != city["turn_last_built"] + 1)
             ):
-                self._mask_out_city_production(
-                    info["available_actions"]["city"][city_id]
-                )
+                actions = city_actions.get(city_id) or city_actions.get(str(city_id))
+                if actions is not None:
+                    self._mask_out_city_production(actions)
         self.__turn = info["turn"]
         return info
 

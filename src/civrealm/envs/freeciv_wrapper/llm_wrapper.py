@@ -18,10 +18,10 @@ import yaml
 import numpy as np
 
 from importlib_resources import files
-from gymnasium.core import Wrapper
 
 from civrealm.configs import load_config
 from civrealm.envs import FreecivBaseEnv
+from civrealm.envs.freeciv_wrapper.core import AnyObservationSpace, Wrapper
 from civrealm.freeciv.utils.fc_types import ACTIVITY_IDLE, ACTIVITY_FORTIFIED, ACTIVITY_SENTRY, ACTIVITY_FORTIFYING
 from civrealm.freeciv.map.map_const import TERRAIN_NAMES, EXTRA_NAMES
 from civrealm.freeciv.utils.language_agent_utility import (DIR, action_mask,
@@ -72,6 +72,10 @@ class LLMWrapper(Wrapper):
 
     def __init__(self, env: FreecivBaseEnv):
         super().__init__(env)
+        # LLMWrapper preserves the underlying raw observation dict and enriches
+        # info with llm_info, so the raw Freeciv tensor-ish observation_space no
+        # longer describes what reset()/step() return here.
+        self.observation_space = AnyObservationSpace()
         self.llm_default_settings = load_config('llm_wrapper_settings.yaml')
 
         (self.action_names, self.tile_length_radius, self.tile_width_radius, self.tile_info_template,
@@ -82,11 +86,11 @@ class LLMWrapper(Wrapper):
         self.controller = self.unwrapped.civ_controller
 
     def reset(self, seed=None, options=None, **kwargs):
-        if 'minitask_pattern' in kwargs:
-            observation, info = self.env.reset(
-                minitask_pattern=kwargs['minitask_pattern'])
-        else:
-            observation, info = self.env.reset()
+        observation, info = self.env.reset(
+            seed=seed,
+            options=options,
+            **kwargs,
+        )
 
         info['llm_info'] = self.get_llm_info(observation, info)
         info['my_player_id'] = self.controller.player_ctrl.my_player_id

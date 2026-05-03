@@ -23,6 +23,7 @@ LOGGING_CONFIG = {
             'class': 'logging.FileHandler',
             'filename': os.path.join(logging_dir, f"{time.strftime('%Y.%m.%d')}_root.log"),
             'mode': 'w',
+            'encoding': 'utf-8',
         },
         'civrealmFileHandler': {
             'level': 'DEBUG',
@@ -31,6 +32,7 @@ LOGGING_CONFIG = {
             # Change time.strftime('%%Y.%%m.%%d') to time.strftime('%%Y.%%m.%%d_%%H:%%M:%%S') to create a new file for each script
             'filename': os.path.join(logging_dir, f"{time.strftime('%Y.%m.%d')}_{fc_args['username']}.log"),
             'mode': 'a',
+            'encoding': 'utf-8',
         },
         'consoleHandler': {
             'level': 'INFO',

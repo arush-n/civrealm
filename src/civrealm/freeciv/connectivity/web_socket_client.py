@@ -75,6 +75,9 @@ class WebSocketClient(object):
         if self._connection_closed:
             # This happens when the connection was closed intentionally before the call to start_loop, e.g., the user pressed Ctrl+C to stop the client, or the server closed the connection.
             return
+        if self._io_loop is None:
+            fc_logger.debug("web_socket_client::start_ioloop: no IO loop to start")
+            return
         try:
             self._io_loop.start()
         except KeyboardInterrupt:
@@ -82,6 +85,8 @@ class WebSocketClient(object):
 
     @final
     def stop_ioloop(self):
+        if self._io_loop is None:
+            return
         self._io_loop.stop()
 
     @final
@@ -118,9 +123,13 @@ class WebSocketClient(object):
 
         self._connection_closed = True
         self._on_connection_close()
+        if not self._ws_connection:
+            fc_logger.debug("web_socket_client::close: no websocket connection to close")
+            return
         self._ws_connection.close()
-        ioloop.IOLoop.current().stop()
-        ioloop.IOLoop.current().start()
+        loop = self._io_loop or ioloop.IOLoop.current()
+        loop.stop()
+        loop.start()
         # ioloop.IOLoop.clear_current()
         # ioloop.IOLoop.current().close()
 

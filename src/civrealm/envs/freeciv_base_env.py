@@ -39,21 +39,25 @@ class FreecivBaseEnv(gymnasium.Env, utils.EzPickle):
     def __init__(
             self, username: str = fc_args['username'],
             client_port=None,
-            is_minitask=False):
+            is_minitask=False,
+            timeouts=None):
         self.username = username
         self.is_minitask = is_minitask
+        self.client_port = client_port
+        self.timeouts = dict(timeouts or {})
         # Record whether the env is currently running.
         self.running = False
 
         # Create dummy controller to retrieve action_space and observation_space.
         self.civ_controller = CivController(username=self.username,
                                             visualize=fc_args['debug.take_screenshot'] or fc_args['debug.get_webpage_image'],
-                                            is_minitask=self.is_minitask)
+                                            is_minitask=self.is_minitask,
+                                            timeouts=self.timeouts)
         self._action_space = self.civ_controller.action_space
         self._observation_space = self.civ_controller.observation_space
         self.set_up_recording()
         utils.EzPickle.__init__(self, self.username,
-                                client_port, self.is_minitask)
+                                client_port, self.is_minitask, self.timeouts)
 
     def set_up_screenshots(self):
         self._screenshot_step_count = 0
@@ -174,7 +178,7 @@ class FreecivBaseEnv(gymnasium.Env, utils.EzPickle):
             print('Close running environment before reset.')
             self.close()
         if client_port is None:
-            client_port = Ports.get()
+            client_port = self.client_port if self.client_port is not None else Ports.get()
         print(f'Reset with port: {client_port}')
         fc_logger.debug(f'Reset with port: {client_port}')
         # self.civ_controller = CivController(username=self.username, client_port=client_port, visualize=fc_args['debug.take_screenshot'], is_minitask=self.is_minitask)
@@ -200,7 +204,34 @@ class FreecivBaseEnv(gymnasium.Env, utils.EzPickle):
 
     def get_game_results(self):
         game_results = self.civ_controller.game_ctrl.game_results
-        return dict(sorted(game_results.items()))
+        results = dict(sorted(game_results.items()))
+        if results:
+            return results
+
+        summary = {
+            "turn": self.civ_controller.get_turn(),
+            "terminated": self.civ_controller.game_has_terminated(),
+            "truncated": self.civ_controller.game_has_truncated(),
+        }
+        try:
+            score = self.get_final_score()
+        except Exception:
+            score = {}
+        if score:
+            summary["score"] = score
+        try:
+            player_id = self.civ_controller.player_ctrl.my_player_id
+            player = self.civ_controller.player_ctrl.players.get(player_id, {})
+            if player:
+                summary["player"] = {
+                    "player_id": player_id,
+                    "name": player.get("name"),
+                    "score": player.get("score"),
+                    "is_alive": player.get("is_alive"),
+                }
+        except Exception:
+            pass
+        return summary
 
     def evaluate_game(self):
         game_scores = self.civ_controller.request_scorelog()

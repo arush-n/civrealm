@@ -63,8 +63,10 @@ class TurnManager(object):
 
     def log_begin_turn(self):
         fc_logger.info('==============================================')
+        player_ctrl = self._turn_ctrls.get('player') if self._turn_ctrls else None
+        player_id = player_ctrl.my_player_id if player_ctrl is not None else '?'
         fc_logger.info(
-            f"============== Begin turn: {self._turn:04d}. Port: {self.client_port}. Player: {self._turn_ctrls['player'].my_player_id} ==============")
+            f"============== Begin turn: {self._turn:04d}. Port: {self.client_port}. Player: {player_id} ==============")
         fc_logger.info('==============================================')
         # print(f'\nBegin turn: {self._turn:04d}\n')
 
@@ -89,7 +91,7 @@ class TurnManager(object):
 
         action_space = dict()
         fc_logger.debug('Computing action space for: ')
-        for ctrl_type, ctrl in [
+        for ctrl_type in [
             'rules',
             'game',
             'map',
@@ -126,6 +128,8 @@ class TurnManager(object):
         return gymnasium.spaces.Dict(observation_space)
 
     def get_observation(self):
+        if self._turn_ctrls is None:
+            return self._turn_state
         fc_logger.debug("Acquiring state for: ")
         for ctrl_type, ctrl in self._turn_ctrls.items():
             fc_logger.debug(f'....: {ctrl_type}')
@@ -143,6 +147,8 @@ class TurnManager(object):
     def get_available_actions(self):
         """This function will send queries to the server to get the probabilities for probabilistic actions.
         """
+        if self._turn_ctrls is None:
+            return self._turn_actions
         fc_logger.debug("Acquiring action for: ")
         for ctrl_type in self._turn_ctrls.keys():
             fc_logger.debug(f'....: {ctrl_type}')
@@ -156,6 +162,8 @@ class TurnManager(object):
         """This function will return a dictionary of the availability information about the actions for each controller.
         NOTE: This function should be called after get_available_actions has sent probability queries, and we have processed the responses by civ_controller (using lock_control()). Otherwise, the availability information will be missing.
         """
+        if self._turn_ctrls is None:
+            return self._turn_info
         fc_logger.debug("Acquiring info for: ")
         for ctrl_type in self._turn_ctrls.keys():
             fc_logger.debug(f'....: {ctrl_type}')

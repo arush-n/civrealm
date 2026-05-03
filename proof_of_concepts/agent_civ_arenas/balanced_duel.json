@@ -1,0 +1,36 @@
+{
+  "scenario_id": "balanced_duel",
+  "max_turns": 12,
+  "map_city_slots": 8,
+  "description": "Balanced two-civ arena for whole-civilization role coverage.",
+  "civs": [
+    {
+      "civ_id": 0,
+      "name": "Ada",
+      "cities": 1,
+      "population": 2.0,
+      "workers": 1,
+      "settlers": 1,
+      "military": 1.0,
+      "science": 0.0,
+      "gold": 8.0,
+      "production": 0.0,
+      "techs": [],
+      "strategy": {"expansion": 0.25, "military": 0.25, "tech": 0.25, "diplomacy": 0.25}
+    },
+    {
+      "civ_id": 1,
+      "name": "Babbage",
+      "cities": 1,
+      "population": 2.0,
+      "workers": 1,
+      "settlers": 1,
+      "military": 1.0,
+      "science": 0.0,
+      "gold": 8.0,
+      "production": 0.0,
+      "techs": [],
+      "strategy": {"expansion": 0.25, "military": 0.25, "tech": 0.25, "diplomacy": 0.25}
+    }
+  ]
+}

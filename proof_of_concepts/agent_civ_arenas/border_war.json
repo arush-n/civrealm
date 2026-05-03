@@ -1,0 +1,36 @@
+{
+  "scenario_id": "border_war",
+  "max_turns": 10,
+  "map_city_slots": 5,
+  "description": "Two armed civs contest a border; useful for diplomacy/military coupling.",
+  "civs": [
+    {
+      "civ_id": 0,
+      "name": "Ada",
+      "cities": 2,
+      "population": 2.0,
+      "workers": 1,
+      "settlers": 0,
+      "military": 2.2,
+      "science": 0.0,
+      "gold": 6.0,
+      "production": 0.0,
+      "techs": [],
+      "strategy": {"expansion": 0.1, "military": 0.6, "tech": 0.15, "diplomacy": 0.15}
+    },
+    {
+      "civ_id": 1,
+      "name": "Babbage",
+      "cities": 2,
+      "population": 2.0,
+      "workers": 1,
+      "settlers": 0,
+      "military": 2.0,
+      "science": 0.0,
+      "gold": 6.0,
+      "production": 0.0,
+      "techs": [],
+      "strategy": {"expansion": 0.1, "military": 0.45, "tech": 0.2, "diplomacy": 0.25}
+    }
+  ]
+}

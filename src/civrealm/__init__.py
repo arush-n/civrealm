@@ -19,20 +19,25 @@ from gymnasium.envs.registration import register
 register(
     id='civrealm/FreecivBase-v0',
     entry_point='civrealm.envs:FreecivBaseEnv',
+    disable_env_checker=True,
 )
 register(
     id='civrealm/FreecivTensor-v0',
     entry_point='civrealm.envs:FreecivTensorEnv',
+    disable_env_checker=True,
 )
 register(
     id='civrealm/FreecivTensorMinitask-v0',
     entry_point='civrealm.envs:FreecivTensorMinitaskEnv',
+    disable_env_checker=True,
 )
 register(
     id='civrealm/FreecivLLM-v0',
     entry_point='civrealm.envs:FreecivLLMEnv',
+    disable_env_checker=True,
 )
 register(
     id='civrealm/FreecivMinitask-v0',
     entry_point='civrealm.envs:FreecivMinitaskEnv',
+    disable_env_checker=True,
 )

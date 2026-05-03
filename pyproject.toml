@@ -42,6 +42,7 @@ dependencies = [
     'gymnasium==0.29.1', 
     'selenium==4.9.1', 
     'websocket-client',
+    'pydantic>=2,<3',
     'filelock>=3.12.2',
     'matplotlib',
     # The following packages are for parallel training
@@ -85,6 +86,10 @@ addopts = [
     # specify which test file to run by setting test file name
 
     # Env
+    "tests/civ_team/test_bc_promotion_regression.py",
+    "tests/civ_team/test_bc_stage2_promotion_regression.py",
+    "tests/civ_team/test_training_promotion.py",
+    "tests/civ_team/test_strategic_divergence_benchmark.py",
     "tests/env/test_tensor_env.py",
     "tests/env/test_tensor_minitask_env.py",
     "tests/env/test_tech_victory.py",

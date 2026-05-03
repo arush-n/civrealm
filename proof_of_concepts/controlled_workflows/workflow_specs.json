@@ -1,0 +1,109 @@
+{
+  "kind": "civteam.controlled_workflows.v1",
+  "notes": "Outcome-based workflow checks. Specs avoid exact action scripts; agents choose actions and the evaluator checks doctrine-level invariants.",
+  "workflows": [
+    {
+      "id": "settler_race_expansion_vs_balanced",
+      "backend": "arena",
+      "description": "Expansion doctrine should route the civ through strategist, governor, engineer, and economy roles while producing new cities.",
+      "scenario_id": "settler_race",
+      "turns": 8,
+      "agents": {
+        "0": "expansion",
+        "1": "balanced"
+      },
+      "expect": {
+        "role_complete": true,
+        "min_turns": 8,
+        "min_event_counts": {
+          "strategy": 16,
+          "engineer": 16,
+          "governor": 16,
+          "economy": 16,
+          "growth": 4
+        },
+        "min_final_civ": {
+          "0": {
+            "cities": 2,
+            "population": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "border_war_military_vs_diplomacy",
+      "backend": "arena",
+      "description": "A military civ against a diplomacy civ should exercise deterrence, combat pressure, and relation movement rather than isolated city management.",
+      "scenario_id": "border_war",
+      "turns": 8,
+      "agents": {
+        "0": "military",
+        "1": "diplomacy"
+      },
+      "expect": {
+        "role_complete": true,
+        "min_turns": 8,
+        "min_event_counts": {
+          "strategy": 16,
+          "military": 16,
+          "diplomacy": 16,
+          "science": 16
+        },
+        "relation_bounds": {
+          "0:1": {
+            "max": -0.2
+          }
+        }
+      }
+    },
+    {
+      "id": "science_diplomacy_compounding",
+      "backend": "arena",
+      "description": "Science and diplomacy doctrines should produce research progress, cooperative diplomacy, and nonzero economy activity together.",
+      "scenario_id": "balanced_duel",
+      "turns": 8,
+      "agents": {
+        "0": "science",
+        "1": "diplomacy"
+      },
+      "expect": {
+        "role_complete": true,
+        "min_turns": 8,
+        "min_event_counts": {
+          "strategy": 16,
+          "science": 16,
+          "diplomacy": 16,
+          "economy": 16
+        },
+        "relation_bounds": {
+          "0:1": {
+            "min": 0.3
+          }
+        },
+        "min_final_civ": {
+          "0": {
+            "tech_count": 1
+          },
+          "1": {
+            "gold_bucket": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "extracted_freeciv_balanced_slice",
+      "backend": "extracted_freeciv",
+      "description": "CivTeam should run a real extracted Freeciv decision surface without illegal env tuples.",
+      "path": "proof_of_concepts/extracted_freeciv/balanced_civ_24.json",
+      "max_slices": 12,
+      "max_steps": 24,
+      "expect": {
+        "min_actions": 12,
+        "min_legal_rate": 1.0,
+        "min_source_counts": {
+          "heuristic": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,13 +1,29 @@
 from functools import wraps
 from inspect import signature
-from typing import Literal, Sequence, Type
+from typing import Any, Literal, Sequence, Type
 
 import gymnasium
+
+
+class AnyObservationSpace(gymnasium.Space):
+    """Permissive space for wrappers that expose rich Python observations."""
+
+    def __init__(self):
+        super().__init__(shape=None, dtype=None)
+
+    def sample(self):
+        return {}
+
+    def contains(self, x: Any) -> bool:
+        return True
 
 
 class Wrapper(gymnasium.Wrapper):
     def reset(self, *, seed=None, options=None, **kwargs):
         return self.env.reset(seed=seed, options=options, **kwargs)
+
+    def get_game_results(self):
+        return self.unwrapped.get_game_results()
 
 
 class wrapper_override:

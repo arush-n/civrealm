@@ -1,0 +1,34 @@
+{
+  "minigames": [
+    {
+      "id": "settle_3_cities_30t_v1",
+      "primary_roles": ["engineer", "governor"],
+      "source_minitask": "development_build_city",
+      "difficulty": "easy",
+      "goal": "Reach 3 cities by turn 30.",
+      "reward_shape": "base_reward + 0.2 * min(city_count, 3) - 0.005 * min(turn, 30)",
+      "done": "city_count >= 3 or turn >= 30",
+      "status": "implemented_registry_poc"
+    },
+    {
+      "id": "survive_two_civ_attack_40t_v1",
+      "primary_roles": ["military", "diplomat"],
+      "source_minitask": "battle_defend_city",
+      "difficulty": "normal",
+      "goal": "Preserve at least one city while surviving pressure until turn 40.",
+      "reward_shape": "base_reward + 0.15 * own_city_count + 0.02 * own_unit_count - 0.01 * visible_enemy_unit_count",
+      "done": "turn >= 40 or own_city_count <= 0 after game start",
+      "status": "implemented_registry_poc"
+    },
+    {
+      "id": "currency_by_turn_40_v1",
+      "primary_roles": ["science", "governor"],
+      "source_minitask": "fullgame_50_turn_objectives",
+      "difficulty": "normal",
+      "goal": "Reach a Currency-related observation or info signal before turn 40.",
+      "reward_shape": "base_reward + 1.0 if Currency is observed, plus 0.01 * mini_score",
+      "done": "Currency appears in observation/info or turn >= 40",
+      "status": "implemented_registry_poc"
+    }
+  ]
+}

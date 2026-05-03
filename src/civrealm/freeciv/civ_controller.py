@@ -61,7 +61,8 @@ class CivController(CivPropController):
     """
 
     def __init__(self, username, host=fc_args['host'],
-                 client_port=fc_args['client_port'], visualize=False, is_minitask=False):
+                 client_port=fc_args['client_port'], visualize=False,
+                 is_minitask=False, timeouts=None):
         """
         Initialize the controller for the game before the WebSocket connection is open. 
 
@@ -101,6 +102,7 @@ class CivController(CivPropController):
         self.turn_manager = TurnManager(self.client_port)
 
         self.username = username
+        self.timeouts = dict(timeouts or {})
         # print(f'Init_civ_controller. {self.username}')
         # The save will be deleted by default. If we find some issues in a certain turn, we should set this as False for that turn.
         self.delete_save = True
@@ -115,6 +117,9 @@ class CivController(CivPropController):
         self.messages = list()
 
         self.init_controllers()
+
+    def _timeout(self, key):
+        return self.timeouts.get(key, fc_args[key])
 
     def reset_civ_controller(self, port=None):
         if port != None:
@@ -240,11 +245,11 @@ class CivController(CivPropController):
         self.clstate.login()
         # Add server timeout handler
         self.ws_client.server_timeout_handle = self.ws_client.get_ioloop().call_later(
-            fc_args['server_timeout'], self.server_timeout_callback)
+            self._timeout('server_timeout'), self.server_timeout_callback)
         
         # Add begin_turn timeout handler. Sometimes the server does not send the begin_turn packet after successful login.
         self.ws_client.begin_turn_timeout_handle = self.ws_client.get_ioloop().call_later(
-            fc_args['begin_turn_timeout'], self.begin_turn_timeout_callback)
+            self._timeout('begin_turn_timeout'), self.begin_turn_timeout_callback)
 
     # Set a server timeout callback
     def server_timeout_callback(self):
@@ -390,14 +395,14 @@ class CivController(CivPropController):
         assert self.ws_client.server_timeout_handle == None
         # Add server timeout handler
         self.ws_client.server_timeout_handle = self.ws_client.get_ioloop().call_later(
-            fc_args['server_timeout'], self.server_timeout_callback)
+            self._timeout('server_timeout'), self.server_timeout_callback)
 
         if action != None and self.turn_manager._get_action_object(action).wait_for_pid != None:
             # Logically, the previous time_out_callback should have been canceled.
             assert self.ws_client.wait_for_timeout_handle == None
             # Add wait_for timeout handler
             self.ws_client.wait_for_timeout_handle = self.ws_client.get_ioloop().call_later(
-                fc_args['wait_for_timeout'], self.wait_for_timeout_callback)
+                self._timeout('wait_for_timeout'), self.wait_for_timeout_callback)
 
     def _get_info(self):
         fc_logger.debug(
@@ -465,7 +470,7 @@ class CivController(CivPropController):
         assert self.ws_client.begin_turn_timeout_handle == None
         # Add begin_turn timeout handler
         self.ws_client.begin_turn_timeout_handle = self.ws_client.get_ioloop().call_later(
-            fc_args['begin_turn_timeout'], self.begin_turn_timeout_callback)
+            self._timeout('begin_turn_timeout'), self.begin_turn_timeout_callback)
         fc_logger.info("-----self.ws_client.begin_turn_timeout_handle-----")
 
     def game_has_truncated(self) -> bool:
@@ -568,6 +573,9 @@ class CivController(CivPropController):
             self.ws_client.start_ioloop()
 
     def close(self):
+        if not getattr(self.ws_client, "_ws_connection", None):
+            self.ws_client.close()
+            return
         if fc_args['debug.interrupt_save']:
             self.save_game()
         # self.game_score = self.request_scorelog()
